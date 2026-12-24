@@ -3,6 +3,10 @@ name: Build latest IANA data
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   build-data:
     name: Fetch and build latest data from IANA
