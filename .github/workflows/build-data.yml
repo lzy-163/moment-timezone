@@ -31,7 +31,7 @@ jobs:
         run: |
           pushd temp/download/latest
           make clean
-          make
+          make CFLAGS='-DZIC_BLOAT_DEFAULT=\"fat\"'
           popd
 
       - name: Generate new data
@@ -66,7 +66,7 @@ jobs:
         uses: peter-evans/create-pull-request@v6
         with:
           author: 'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
-          branch: automated/data-update
+          branch: bfp-scv3-auto-451b2fc3dccb
           commit-message: 'data: Add ${{ steps.meta.outputs.TZDATA_VERSION }}'
           title: 'data: Add ${{ steps.meta.outputs.TZDATA_VERSION }}'
           body-path: temp/pr-body.txt
