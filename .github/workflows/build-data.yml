@@ -36,6 +36,7 @@ jobs:
 
       - name: Generate new data
         run: |
+          rm -rf tests/zones
           npx grunt --verbose data-meta \
             data-zic --zic-path=./temp/download/latest/zic \
             data-zdump --zdump-path=./temp/download/latest/zdump \
